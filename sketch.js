@@ -2,14 +2,24 @@
  let bunnyY =100;
  let gravity =0.2;
  let bunnySpeedY = -8;
+  let platformX = 120;
+ let platformY = 400;
+ let platformWidth = 120;
  function setup() {
   createCanvas(400, 500);
  }
  function draw() {
  //Blue background
  background(135, 206, 235);
+ fill(0, 180, 0);
+ rect(platformX, platformY, platformWidth, 15);   
  bunnySpeedY = bunnySpeedY + gravity;
  bunnyY = bunnyY + bunnySpeedY;
+ if (bunnySpeedY > 0 && bunnyY + 220 >= platformY) {
+    bunnyY = platformY -220;
+    bunnySpeedY = -8;   
+ }
+ bunnyX = constrain(bunnyX, 0, 335);
  push();
  translate(bunnyX, bunnyY);
  scale(0.5);
