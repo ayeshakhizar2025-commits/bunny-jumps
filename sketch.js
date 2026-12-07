@@ -41,11 +41,17 @@
      textSize(40);
      textAlign(CENTER);
      text("GAME OVER", 200, 200);
+     fill(255);
+     rect(100, 220, 200, 65, 10);
+     fill(0);
+     textSize(22);
+     textAlign(CENTER);
+     text("Coins: " + coinScore, 200, 260);
      fill(0, 180, 0);
-     rect(130, 250, 140, 55);
+     rect(130, 320, 140, 55);
      fill(255);
      textSize(25);
-     text("RESTART", 200, 285);
+     text("RESTART", 200, 355);
      return;
  }
  if (gameState === "start") {
@@ -212,7 +218,7 @@
       }
    if (gameState === "over" &&
       mouseX > 130 && mouseX < 270 &&
-      mouseY > 250 && mouseY < 305) {
+      mouseY > 320 && mouseY < 375) {
       bunny.x = 100;
       bunny.y = 180;
       bunny.speedY = -12;
