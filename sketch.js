@@ -24,7 +24,7 @@
    new PLATFORM(120, 400, false),
    new PLATFORM(250, 350, true),
    new PLATFORM(140, 260, false),
-   new PLATFORM(20, 180, false, true)
+   new PLATFORM(20, 180, false)
  ];
  let movingPlatformSpeed = 2;
  let scrollSpeed = 2;
@@ -33,6 +33,8 @@
  let coinScore = 0;
  let bonusCoins = [];
  let platformsLanded = 0;
+ let dangerousLandings = 0;
+ let nextDangerousAt = 11;
  let lives = 3;
  function setup() {
   createCanvas(400, 500);
@@ -79,9 +81,9 @@
         x: platform.x + 60,
         y: platform.y - 40
     });
-    platformsLanded = 0;
+     platformsLanded = 0;
  }
-   for (let i = coins.length - 1; i >=0; i--) {
+      for (let i = coins.length - 1; i >=0; i--) {
         let coin = coins[i];
         if(dist(bunny.x + 100, bunny.y +175, coin.x, coin.y) < 185) {
             coinScore++;
@@ -132,6 +134,13 @@
             }
          }
          platform.y = highestY - random(120, 180);
+         platform.dangerous = false;
+
+      if (dangerousLandings >= nextDangerousAt) {
+         platform.dangerous = true;
+         dangerousLandings = 0;
+         nextDangerousAt = 18;
+         }
          platform.x = random(0, 280);
          platform.breaking = random() < 0.35;
      }
@@ -163,6 +172,7 @@
          bunny.y = platform.y - 228.75;
          bunny.speedY = -12;
          platformsLanded++;
+         dangerousLandings++;
          if (platform.dangerous) {
     lives--;
     platform.y = 600;
@@ -276,7 +286,7 @@
         new PLATFORM(120, 400, false),
         new PLATFORM(250, 350, true),
         new PLATFORM(140, 260, false),
-        new PLATFORM(20, 180, false, true)
+        new PLATFORM(20, 180, false)
       ];
       movingPlatformSpeed = 2;
       scrollSpeed = 2;
@@ -284,6 +294,8 @@
       coins = [];
       bonusCoins = [];
       platformsLanded = 0;
+      dangerousLandings = 0;
+      nextDangerousAt = 11;
       pieces = [];
       coinScore = 0;
       lives = 3;
