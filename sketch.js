@@ -7,10 +7,11 @@
     }
  } 
  class PLATFORM {
-       constructor(x, y, breaking) {
+       constructor(x, y, breaking, dangerous = false) {
         this.x = x;
         this.y = y;
         this.breaking = breaking;
+        this.dangerous = dangerous;
        }
  }
  let gameState = "start";
@@ -22,13 +23,15 @@
  let platforms = [
    new PLATFORM(120, 400, false),
    new PLATFORM(250, 350, true),
-   new PLATFORM(140, 260, false)
+   new PLATFORM(140, 260, false),
+   new PLATFORM(20, 180, false, true)
  ];
  let movingPlatformSpeed = 2;
  let scrollSpeed = 2;
  let gameFrames = 0;
  let coins = [];
  let coinScore = 0;
+ let lives = 3;
  function setup() {
   createCanvas(400, 500);
  }
@@ -85,9 +88,13 @@
     if (gameFrames % 600 === 0 && scrollSpeed < 5) {
         scrollSpeed = scrollSpeed + 0.3;
  }
- fill(0, 180, 0);
  for (let platform of platforms) {
-      rect(platform.x, platform.y, platformWidth, 15);
+    if (platform.dangerous) {
+        fill(255, 0, 0);
+    } else {
+        fill(0, 180, 0);
+    }
+    rect(platform.x, platform.y, platformWidth, 15);
  }
  for (let piece of pieces) {
     fill(0, 180, 0);
@@ -134,6 +141,14 @@
          bunny.x + 58.75 <= platform.x + platformWidth) {
          bunny.y = platform.y - 228.75;
          bunny.speedY = -12;
+         if (platform.dangerous) {
+    lives--;
+    platform.y = 600;
+
+    if (lives <= 0) {
+        gameState = "over";
+    }
+ }
          if (platform.breaking) {
              pieces.push(
                 {x: platform.x, y: platform.y, w: 40, h:15, speed: 3},
@@ -143,13 +158,15 @@
              platform.y = 600;
          }
         }
-}
+ }
  bunny.x = constrain(bunny.x, 0, 335);
  drawCoins();
  fill(255, 215, 0);
  textSize(22);
  textAlign(LEFT);
  text("Coins: " + coinScore, 15, 30);
+ fill(255, 0, 0);
+ text("Lives: " + lives, 280, 30);
  push();
  translate(bunny.x, bunny.y);
  scale(0.5);
@@ -225,7 +242,8 @@
       platforms = [
         new PLATFORM(120, 400, false),
         new PLATFORM(250, 350, true),
-        new PLATFORM(140, 260, false)
+        new PLATFORM(140, 260, false),
+        new PLATFORM(20, 180, false, true)
       ];
       movingPlatformSpeed = 2;
       scrollSpeed = 2;
@@ -233,6 +251,7 @@
       coins = [];
       pieces = [];
       coinScore = 0;
+      lives = 3;
       gameState = "play";
       }
  }
