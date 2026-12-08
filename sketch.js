@@ -31,6 +31,8 @@
  let gameFrames = 0;
  let coins = [];
  let coinScore = 0;
+ let bonusCoins = [];
+ let platformsLanded = 0;
  let lives = 3;
  function setup() {
   createCanvas(400, 500);
@@ -71,6 +73,14 @@
     return;
  }
     gameFrames++;
+    if (platformsLanded >= 7) {
+    let platform = random(platforms);
+    bonusCoins.push({
+        x: platform.x + 60,
+        y: platform.y - 40
+    });
+    platformsLanded = 0;
+ }
    for (let i = coins.length - 1; i >=0; i--) {
         let coin = coins[i];
         if(dist(bunny.x + 100, bunny.y +175, coin.x, coin.y) < 185) {
@@ -78,6 +88,14 @@
             coins.splice(i, 1);
         }
    } 
+   for (let i = bonusCoins.length - 1; i >= 0; i--) {
+    let coin = bonusCoins[i];
+
+    if (dist(bunny.x + 100, bunny.y + 175, coin.x, coin.y) < 45) {
+        coinScore += 5;
+        bonusCoins.splice(i, 1);
+    }
+ }
     if (frameCount % 120 === 0) {
         let platform = random(platforms);
         coins.push({
@@ -130,6 +148,9 @@
     for (let coin of coins) {
         coin.y = coin.y + scrollSpeed;
     }
+    for (let coin of bonusCoins) {
+    coin.y = coin.y + scrollSpeed;
+ }
     bunny.y = 50;
  }
  for (let i = platforms.length -1; i >= 0; i--) {
@@ -141,6 +162,7 @@
          bunny.x + 58.75 <= platform.x + platformWidth) {
          bunny.y = platform.y - 228.75;
          bunny.speedY = -12;
+         platformsLanded++;
          if (platform.dangerous) {
     lives--;
     platform.y = 600;
@@ -161,6 +183,7 @@
  }
  bunny.x = constrain(bunny.x, 0, 335);
  drawCoins();
+ drawBonusCoins();
  fill(255, 215, 0);
  textSize(22);
  textAlign(LEFT);
@@ -209,7 +232,7 @@
  ellipse(265, 350, 35, 75);
  pop();
  }
- function drawCoins(){
+ function drawCoins() {
     for (let coin of coins) {
         fill(255, 215, 0);
         stroke(255, 180, 0);
@@ -217,6 +240,16 @@
         fill(255, 255, 150);
         noStroke();
         ellipse(coin.x - 5, coin.y -5, 6, 6);
+    } 
+    }  
+ function drawBonusCoins() {
+    for (let coin of bonusCoins) {
+        fill(255, 215, 0);
+        stroke(255, 140, 0);
+        ellipse(coin.x, coin.y, 32, 32);
+        fill(255, 255, 150);
+        noStroke();
+        ellipse(coin.x - 7, coin.y - 7, 9, 9);
     }
  }
  function keyPressed() {
@@ -249,6 +282,8 @@
       scrollSpeed = 2;
       gameFrames = 0;
       coins = [];
+      bonusCoins = [];
+      platformsLanded = 0;
       pieces = [];
       coinScore = 0;
       lives = 3;
