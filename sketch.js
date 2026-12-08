@@ -83,13 +83,19 @@
     });
      platformsLanded = 0;
  }
-      for (let i = coins.length - 1; i >=0; i--) {
-        let coin = coins[i];
-        if(dist(bunny.x + 100, bunny.y +175, coin.x, coin.y) < 185) {
-            coinScore++;
-            coins.splice(i, 1);
-        }
-   } 
+ for (let i = coins.length - 1; i >= 0; i--) {
+    let coin = coins[i];
+
+    if (
+        coin.x > bunny.x + 55 &&
+        coin.x < bunny.x + 145 &&
+        coin.y > bunny.y + 30 &&
+        coin.y < bunny.y + 240
+    ) {
+        coinScore++;
+        coins.splice(i, 1);
+    }
+}
    for (let i = bonusCoins.length - 1; i >= 0; i--) {
     let coin = bonusCoins[i];
 
@@ -116,10 +122,14 @@
     }
     rect(platform.x, platform.y, platformWidth, 15);
  }
- for (let piece of pieces) {
+ for (let i = pieces.length - 1; i >= 0; i--) {
+    let piece = pieces[i];
     fill(0, 180, 0);
     rect(piece.x, piece.y, piece.w, piece.h);
     piece.y = piece.y + piece.speed;
+     if (piece.y > 500) {
+        pieces.splice(i, 1);
+    }
  }
  platforms[1].x= platforms[1].x + movingPlatformSpeed;
  if (platforms[1].x > 280 || platforms[1].x < 0) {
