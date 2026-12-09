@@ -14,6 +14,16 @@
         this.dangerous = dangerous;
        }
  }
+ function drawCloud(x, y) {
+    noStroke();
+    fill(255);
+  ellipse(x + 20, y + 8, 35, 25);
+    ellipse(x + 45, y, 45, 35);
+    ellipse(x + 75, y + 8, 35, 25);
+    ellipse(x + 95, y + 12, 30, 20);
+
+    rect(x + 18, y + 8, 82, 18, 12);
+}
  let gameState = "start";
  let bunny = new BUNNY(100, 180);
  let platformWidth = 120;
@@ -41,9 +51,10 @@
  }
  function draw() {
  //Blue background
- background(135, 206, 235);
+ background(15, 35, 85);
+ drawMountains();
  if (gameState === "over") {
-     background(135, 206, 235);
+     background(15, 35, 85);
      fill(255, 0, 0);
      textSize(40);
      textAlign(CENTER);
@@ -62,7 +73,7 @@
      return;
  }
  if (gameState === "start") {
-    background(135, 206, 235);
+    background(15, 35, 85);
     fill(255);
     textSize(35);
     textAlign(CENTER);
@@ -116,11 +127,11 @@
  }
  for (let platform of platforms) {
     if (platform.dangerous) {
-        fill(255, 0, 0);
+        fill(100, 100, 120);
     } else {
-        fill(0, 180, 0);
+        fill(255);
     }
-    rect(platform.x, platform.y, platformWidth, 15);
+     drawCloud(platform.x, platform.y);
  }
  for (let i = pieces.length - 1; i >= 0; i--) {
     let piece = pieces[i];
@@ -312,4 +323,16 @@
       gameState = "play";
       }
  }
+ function drawMountains() {
+    noStroke();
+
+    fill(45, 65, 120);
+    triangle(0, 300, 100, 120, 200, 300);
+    triangle(130, 300, 270, 100, 400, 300);
+
+    fill(255);
+    triangle(75, 165, 100, 120, 125, 165);
+    triangle(240, 145, 270, 100, 300, 145);
+}
+
  
