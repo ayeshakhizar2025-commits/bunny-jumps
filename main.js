@@ -1,4 +1,3 @@
-
 import Bunny from "./bunny.js";
 import Platform from "./platform.js";
 import Button from "./button.js";
@@ -40,6 +39,76 @@ function setup() {
     resetGame();
 }
 
+// HORROR BACKGROUND
+function drawHorrorBackground() {
+    background(12, 7, 28);
+
+    // Dark purple sky
+    noStroke();
+    fill(35, 12, 48);
+    rect(0, 0, 400, 500);
+
+    fill(55, 15, 55, 100);
+    ellipse(200, 150, 400, 300);
+
+    // Stars
+    fill(255, 220, 230);
+    for (let i = 0; i < 35; i++) {
+        let x = (i * 73 + 19) % 400;
+        let y = (i * 47 + 13) % 210;
+        ellipse(x, y, 2, 2);
+    }
+
+    // Blood red moon
+    fill(120, 10, 30);
+    ellipse(315, 95, 85, 85);
+
+    fill(190, 25, 45);
+    ellipse(315, 95, 68, 68);
+
+    // Moon shadows
+    fill(110, 10, 30, 120);
+    ellipse(295, 80, 18, 15);
+    ellipse(335, 110, 20, 17);
+    ellipse(322, 75, 12, 10);
+
+    // Distant mountains
+    fill(25, 9, 35);
+    triangle(0, 360, 90, 190, 190, 360);
+    triangle(100, 360, 235, 205, 360, 360);
+    triangle(260, 360, 350, 220, 440, 360);
+
+    // Haunted castle
+    fill(8, 5, 17);
+    rect(245, 245, 110, 125);
+    rect(265, 210, 25, 160);
+    rect(310, 190, 30, 180);
+
+    // Castle towers
+    triangle(260, 210, 277, 170, 295, 210);
+    triangle(305, 190, 325, 145, 345, 190);
+    triangle(340, 245, 355, 210, 370, 245);
+
+    // Castle windows
+    fill(180, 15, 35);
+    rect(273, 240, 10, 20);
+    rect(318, 225, 12, 22);
+    rect(320, 275, 12, 22);
+    rect(270, 295, 10, 20);
+
+    // Ground mountains
+    fill(15, 5, 25);
+    triangle(0, 500, 0, 390, 100, 500);
+    triangle(100, 500, 230, 380, 350, 500);
+    triangle(290, 500, 400, 385, 400, 500);
+
+    // Spooky fog
+    fill(150, 100, 160, 25);
+    ellipse(70, 390, 180, 25);
+    ellipse(280, 420, 220, 30);
+    ellipse(180, 465, 250, 20);
+}
+
 function resetGame() {
     bunny = new Bunny(180, 350);
 
@@ -47,11 +116,8 @@ function resetGame() {
         new Platform(155, 430, "normal"),
         new Platform(95, 340, "normal"),
         new Platform(170, 250, "moving"),
-
-        // Dangerous platform and its safe alternative
         new Platform(105, 160, "dangerous"),
         new Platform(220, 160, "normal"),
-
         new Platform(165, 70, "normal")
     ];
 
@@ -62,7 +128,7 @@ function resetGame() {
 }
 
 function draw() {
-    background(15, 35, 85);
+    drawHorrorBackground();
 
     if (gameState === "start") {
         drawStartScreen();
@@ -129,7 +195,6 @@ function createNextPlatform(platform) {
 
         safeX = constrain(safeX, 0, 315);
 
-        // Reuse an old platform that is below the screen
         let safePlatform = platforms.find(
             p => p !== platform && p.y > 500
         );
