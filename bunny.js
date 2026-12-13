@@ -1,77 +1,86 @@
-
 export default class Bunny {
-    x;
-    y;
-    speedY;
-    gravity;
-
     constructor(x, y) {
         this.x = x;
         this.y = y;
-        this.speedY = -12;
-        this.gravity = 0.2;
+        this.width = 54;
+        this.height = 65;
+
+        this.velocityY = 0;
+        this.gravity = 0.35;
+        this.jumpPower = -10;
+        this.speed = 5;
+    }
+
+    update() {
+        this.velocityY += this.gravity;
+        this.y += this.velocityY;
     }
 
     jump() {
-        this.speedY = -12;
+        this.velocityY = this.jumpPower;
     }
 
-    fall() {
-        this.speedY += this.gravity;
-        this.y += this.speedY;
+    move(direction) {
+        this.x += direction * this.speed;
+        this.x = constrain(this.x, 0, 400 - this.width);
     }
 
     draw() {
         push();
         translate(this.x, this.y);
-        scale(0.5);
-
-        // Bunny ears
-        fill(255);
-        ellipse(160, 140, 45, 130);
-        ellipse(240, 140, 45, 130);
-
-        // Pink inside ears
-        fill(255, 180, 190);
-        ellipse(160, 140, 22, 100);
-        ellipse(240, 140, 22, 100);
-
-        // Bunny body
-        fill(255);
-        ellipse(200, 370, 130, 160);
-
-        // Bunny head
-        ellipse(200, 250, 150, 140);
-
-        // Eyes
-        fill(0);
-        ellipse(175, 240, 12, 16);
-        ellipse(225, 240, 12, 16);
-
-        // Nose
-        fill(255, 120, 150);
-        ellipse(200, 265, 18, 13);
-
-        // Mouth
-        stroke(0);
-        line(200, 270, 200, 280);
-        line(200, 280, 190, 285);
-        line(200, 280, 210, 285);
-
-        // Cheeks
         noStroke();
-        fill(255, 190, 200);
-        ellipse(155, 270, 25, 15);
-        ellipse(245, 270, 25, 15);
+
+        // Ears
+        fill(255);
+        ellipse(16, 13, 17, 39);
+        ellipse(38, 13, 17, 39);
+
+        fill(255, 145, 180);
+        ellipse(16, 13, 8, 28);
+        ellipse(38, 13, 8, 28);
+
+        // Tail
+        fill(245);
+        ellipse(52, 48, 16, 16);
+
+        // Body
+        fill(255);
+        ellipse(27, 44, 43, 38);
 
         // Feet
         fill(255);
-        ellipse(160, 440, 65, 35);
-        ellipse(240, 440, 65, 35);
+        ellipse(15, 59, 20, 12);
+        ellipse(39, 59, 20, 12);
 
-        // Arms
-        ellipse(135, 350, 35, 75);
-        ellipse(265, 350, 35, 75);
+        // Head
+        fill(255);
+        ellipse(27, 28, 43, 39);
+
+        // Cheeks
+        fill(255, 175, 195);
+        ellipse(13, 34, 10, 7);
+        ellipse(41, 34, 10, 7);
+
+        // Eyes
+        fill(40, 35, 50);
+        ellipse(19, 26, 5, 7);
+        ellipse(35, 26, 5, 7);
+
+        // Eye shine
+        fill(255);
+        ellipse(20, 24, 2, 2);
+        ellipse(36, 24, 2, 2);
+
+        // Nose
+        fill(255, 110, 150);
+        ellipse(27, 33, 6, 5);
+
+        // Mouth
+        stroke(100, 75, 85);
+        strokeWeight(1.5);
+        line(27, 35, 27, 38);
+        line(27, 38, 23, 40);
+        line(27, 38, 31, 40);
 
         pop();
     }
